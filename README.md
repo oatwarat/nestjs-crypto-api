@@ -1,7 +1,6 @@
 # NestJS Crypto API
 
-A simple NestJS service that provides two endpoints for encrypting and decrypting text using a hybrid RSA + AES approach.  
-Swagger documentation is available at `/api-docs`.
+NestJS service that provides two endpoints for encrypting and decrypting text using a hybrid RSA + AES approach.  
 
 ---
 
@@ -24,7 +23,7 @@ src/keys/private.pem
 src/keys/public.pem
 ```
 
-Make sure to include the header and footer lines exactly like this:
+Put it in the above file as this format:
 
 ```
 -----BEGIN RSA PRIVATE KEY-----
@@ -43,6 +42,7 @@ Make sure to include the header and footer lines exactly like this:
 ## Installation
 ```bash
 npm install
+npm run build
 ```
 
 ---
@@ -61,20 +61,6 @@ The server will start at:
 ## Run tests
 ```bash
 npm test
-```
-
----
-
-## Example with curl
-
-Encrypt:
-```bash
-curl -s http://localhost:3000/get-encrypt-data   -H "Content-Type: application/json"   -d '{"payload":"hello world"}'
-```
-
-Decrypt (using returned `data1` and `data2`):
-```bash
-curl -s http://localhost:3000/get-decrypt-data   -H "Content-Type: application/json"   -d '{"data1":"<paste data1>","data2":"<paste data2>"}'
 ```
 
 ---
